@@ -1,0 +1,16 @@
+{
+  "name": "causal-graphs",
+  "private": true,
+  "type": "module",
+  "description": "A graph notebook companion to The Book of Why, running Relate (Cypher in WASM) in the browser",
+  "scripts": {
+    "dev": "observable preview",
+    "build": "observable build",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@observablehq/framework": "^1.13.4",
+    "@relate/relate-wasm": "1.6.0"
+  },
+  "engines": { "node": ">=20" }
+}

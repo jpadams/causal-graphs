@@ -1,0 +1,127 @@
+@import url("observablehq:default.css");
+@import url("observablehq:theme-air.css");
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap");
+
+:root {
+  --sans-serif: "Public Sans", system-ui, sans-serif;
+  --serif: "Public Sans", system-ui, sans-serif;
+  --monospace: "JetBrains Mono", ui-monospace, monospace;
+  --ink: #1b1b1b;
+  --blue: #2e6597;
+  --card: #f9f8f5;
+  --rule: #e7e4dc;
+  --sage: #f3f5ee;
+  --ok: #5592bb;
+  --warn: #d1a738;
+  --bad: #882914;
+}
+
+body { color: var(--ink); }
+h1 { font-weight: 700; letter-spacing: -0.02em; max-width: 26ch; }
+h2 { font-weight: 700; letter-spacing: -0.01em; margin-top: 2.5rem; }
+
+.eyebrow {
+  font: 600 12px/1 var(--sans-serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.6rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+
+.note {
+  border-left: 3px solid var(--blue);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: #444;
+  max-width: 640px;
+}
+
+/* DAG */
+.dag { font: 15px var(--sans-serif); }
+.dag-node rect { fill: #fff; stroke: #9a968c; stroke-width: 1.2; }
+.dag-node text { text-anchor: middle; fill: var(--ink); }
+.dag-node.observed rect { fill: #dce8f2; stroke: var(--blue); }
+.dag-node.do rect { fill: #fbeedb; stroke: var(--bad); stroke-width: 2; }
+.dag-node.latent rect { stroke-dasharray: 4 3; }
+.dag-edge { stroke: #5c5a55; stroke-width: 1.6; }
+.dag-edge.hot { stroke: var(--bad); stroke-width: 2.6; }
+.dag-edge.ghost { stroke: #c9c4b8; stroke-dasharray: 5 4; }
+.dag-head { fill: #5c5a55; }
+.dag-head.hot { fill: var(--bad); }
+.dag-cut { text-anchor: middle; fill: var(--bad); font-size: 16px; }
+.dag-coef { text-anchor: middle; fill: var(--blue); font: 12px var(--monospace); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.dag-caption { fill: #777; font-size: 12px; }
+
+/* Cypher cell */
+.cypher-cell { margin: 1rem 0; max-width: 760px; }
+.cypher-cell pre { background: var(--sage); border: 1px solid #dfe5d4; border-radius: 10px; padding: 0.8rem 1rem; font-size: 13px; overflow-x: auto; }
+.cypher-error { color: var(--bad); font: 13px var(--monospace); white-space: pre-wrap; }
+
+/* Verdict rows */
+.verdict {
+  display: grid;
+  grid-template-columns: 1fr 11rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 0.9rem 1.2rem;
+  margin: 0.6rem 0;
+  background: #fff;
+  max-width: 900px;
+}
+.verdict-q { font-size: 17px; }
+.verdict-note { color: #555; font-size: 14px; }
+.verdict .pill {
+  text-align: center;
+  font: 700 15px/1 var(--sans-serif);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 9px;
+  padding: 0.7rem 0.5rem;
+  background: #888;
+}
+.verdict.ok .pill { background: var(--ok); }
+.verdict.warn .pill { background: var(--warn); }
+.verdict.bad .pill { background: var(--bad); }
+.verdict.sage { background: var(--sage); border-color: #cfdcbc; }
+
+.side-by-side { display: flex; flex-wrap: wrap; gap: 1rem; }
+.side-by-side > * { flex: 1 1 300px; }
+.side-by-side .verdict { grid-template-columns: 1fr 8.5rem; gap: 0.4rem 0.9rem; }
+.side-by-side .verdict-note { grid-column: 1 / -1; }
+.side-by-side .verdict-note:empty { display: none; }
+.side-by-side .verdict .pill { font-size: 14px; padding: 0.55rem 0.4rem; }
+
+/* Bayesian-network explorer */
+.bn-explorer { max-width: 760px; margin: 1rem 0; }
+.bn-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font-size: 14px; margin-bottom: 0.4rem; }
+.bn-toolbar button, .scrubber button { font: 13px var(--sans-serif); padding: 0.25rem 0.7rem; border: 1px solid var(--rule); border-radius: 7px; background: #fff; cursor: pointer; }
+.bn-toolbar button:hover, .scrubber button:hover { border-color: var(--blue); }
+.bn-mode label { margin-left: 0.5rem; }
+.bn-summary { color: var(--blue); font-weight: 600; }
+.bn-caption { color: #666; font-size: 13px; }
+.bn .bn-title { font-weight: 600; font-size: 13px; text-anchor: start; }
+.bn .bn-state { font-size: 11px; fill: #555; text-anchor: start; }
+.bn .bn-pct { font: 11px var(--monospace); text-anchor: end; fill: #333; }
+.bn .bn-track { fill: #efece5; }
+.bn .bn-bar { fill: var(--ok); transition: width 250ms ease; }
+.bn .bn-bar.fixed { fill: var(--blue); }
+.bn .dag-node.do .bn-bar.fixed { fill: var(--bad); }
+.bn-node:hover rect:first-of-type { stroke: var(--blue); stroke-width: 2; }
+
+/* Scrubber */
+.scrubber { display: flex; align-items: center; gap: 0.6rem; font-size: 14px; margin: 0.6rem 0; }
+.scrubber label { display: flex; align-items: center; gap: 0.5rem; }
+.scrubber input[type=range] { width: 240px; }
+.scrubber output { font: 13px var(--monospace); min-width: 6ch; }
+
+/* Bayes table and icon arrays */
+.billiard { max-width: 760px; }
