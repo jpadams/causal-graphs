@@ -94,7 +94,7 @@ const kinds = [
 const bayes = (prior) => (prior * sensitivity) / (prior * sensitivity + (1 - prior) * falsePos);
 const after1 = bayes(prevalence), after2 = bayes(after1);
 display(Plot.plot({
-  width: 640, height: 280, x: { axis: null }, y: { axis: null, reverse: true },
+  width: 640, height: 290, margin: 8, x: { axis: null, domain: [0, 49] }, y: { axis: null, reverse: true, domain: [0, 19] },
   color: { domain: ["sick, tests +", "sick, tests −", "healthy, tests +", "healthy, tests −"], range: ["#882914", "#e8b4a4", "#d1a738", "#dcd8cd"], legend: true },
   marks: [Plot.dot(kinds, { x: "x", y: "y", fill: "kind", r: 4.2, tip: true, title: "kind" })]
 }));
